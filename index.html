@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Fake News Detector</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- Background layers -->
+  <div class="grid-bg"></div>
+  <div class="noise"></div>
+  <div class="glow-blob blob-left"></div>
+  <div class="glow-blob blob-right"></div>
+
+  <div class="container">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-badge">
+        <span class="badge-icon">🔍</span>
+        <span class="badge-text">AI-POWERED · FACT CHECK SYSTEM</span>
+      </div>
+      <h1 class="title">FAKE NEWS<br/>DETECTOR</h1>
+      <p class="subtitle">Paste any news article, headline, or claim. AI analyzes credibility, bias, and red flags in seconds.</p>
+    </header>
+
+    <!-- Input Card -->
+    <div class="card input-card">
+      <div class="scan-line" id="scanLine"></div>
+
+      <div class="card-header">
+        <label class="input-label">INPUT CLAIM / ARTICLE</label>
+        <span class="char-count" id="charCount">0 chars</span>
+      </div>
+
+      <textarea
+        id="newsInput"
+        rows="6"
+        placeholder="Paste a news headline, article, or claim here..."
+      ></textarea>
+
+      <!-- Example chips -->
+      <div class="examples-section">
+        <div class="examples-label">EXAMPLES:</div>
+        <div class="chips-wrapper">
+          <button class="chip" data-text="Scientists discover that drinking coffee reverses aging by 20 years">
+            Scientists discover that drinking coffee reverses aging by 20 years
+          </button>
+          <button class="chip" data-text="Government secretly adds chemicals to drinking water to control population behavior">
+            Government secretly adds chemicals to drinking water...
+          </button>
+          <button class="chip" data-text="New study shows 30 minutes of daily walking reduces heart disease risk by 35%">
+            New study shows 30 minutes of daily walking reduces heart disease...
+          </button>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <span class="error-msg" id="errorMsg"></span>
+        <button class="analyze-btn" id="analyzeBtn">ANALYZE →</button>
+      </div>
+    </div>
+
+    <!-- Result Card (hidden initially) -->
+    <div class="card result-card hidden" id="resultCard">
+
+      <!-- Verdict Header -->
+      <div class="verdict-header">
+        <div class="verdict-icon" id="verdictIcon">✓</div>
+        <div class="verdict-info">
+          <div class="verdict-sub">VERDICT</div>
+          <div class="verdict-label" id="verdictLabel">LIKELY REAL</div>
+          <div class="verdict-confidence" id="verdictConfidence">90% confidence</div>
+        </div>
+      </div>
+
+      <!-- Summary -->
+      <div class="summary-box" id="summaryBox">
+        <div class="section-label">ANALYSIS</div>
+        <p class="summary-text" id="summaryText"></p>
+      </div>
+
+      <!-- Score Bars -->
+      <div class="scores-section">
+        <div class="section-label">SCORES</div>
+        <div class="score-bar-wrap">
+          <div class="score-meta">
+            <span class="score-name">CREDIBILITY</span>
+            <span class="score-value green" id="credScore">0%</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill green-bar" id="credBar"></div></div>
+        </div>
+        <div class="score-bar-wrap">
+          <div class="score-meta">
+            <span class="score-name">SENSATIONALISM</span>
+            <span class="score-value red" id="sensScore">0%</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill red-bar" id="sensBar"></div></div>
+        </div>
+        <div class="score-bar-wrap">
+          <div class="score-meta">
+            <span class="score-name">BIAS</span>
+            <span class="score-value yellow" id="biasScore">0%</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill yellow-bar" id="biasBar"></div></div>
+        </div>
+      </div>
+
+      <!-- Flags Grid -->
+      <div class="flags-grid">
+        <div class="flags-col" id="redFlagsCol">
+          <div class="flags-label red-label">✗ RED FLAGS</div>
+          <div id="redFlagsList"></div>
+        </div>
+        <div class="flags-col" id="greenFlagsCol">
+          <div class="flags-label green-label">✓ GREEN FLAGS</div>
+          <div id="greenFlagsList"></div>
+        </div>
+      </div>
+
+      <!-- Recommendation -->
+      <div class="recommendation-box" id="recommendationBox">
+        <span class="rec-icon">💡</span>
+        <div>
+          <div class="section-label">RECOMMENDATION</div>
+          <p class="rec-text" id="recText"></p>
+        </div>
+      </div>
+
+      <!-- Reset -->
+      <div class="reset-wrap">
+        <button class="reset-btn" id="resetBtn">↺ Analyze Another</button>
+      </div>
+    </div>
+
+    <footer class="footer">POWERED BY CLAUDE AI · FOR EDUCATIONAL USE ONLY</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
